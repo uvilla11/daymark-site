@@ -92,10 +92,10 @@ const chapters = data.chapters.map((chapter, chapterIndex) => `
   </section>`).join("\n");
 
 const ipadTabs = data.ipad.map((panel, index) => `<button type="button" id="ipad-tab-${esc(panel.id)}" aria-controls="ipad-panel-${esc(panel.id)}" role="tab" aria-selected="${index === 0}" tabindex="${index === 0 ? 0 : -1}">${esc(panel.name)}</button>`).join("\n");
-const ipadPanels = data.ipad.map(panel => `
+const ipadPanels = data.ipad.map((panel, index) => `
   <section class="ipad-panel" id="ipad-panel-${esc(panel.id)}" role="tabpanel" aria-labelledby="ipad-tab-${esc(panel.id)}">
     <figure class="ipad-figure">
-      <div class="ipad-frame"><img src="/assets/${esc(panel.asset)}" width="1600" height="1200" alt="${esc(panel.alt)}" loading="lazy" /></div>
+      <div class="ipad-frame"><img src="/assets/${esc(panel.asset)}" width="1600" height="1200" alt="${esc(panel.alt)}"${index === 0 ? "" : ' loading="lazy"'} /></div>
       <figcaption>${caption(panel.caption)}</figcaption>
     </figure>
   </section>`).join("\n");
@@ -109,7 +109,7 @@ const phaseControls = data.phases.map((phase, index) => `
   </label>`).join("\n");
 const phaseFrames = data.phases.map(phase => `
   <figure class="phase-frame" data-phase-frame="${esc(phase.id)}">
-    <div class="device-frame daylight-device"><img src="/assets/${esc(phase.asset)}" width="540" height="1170" alt="${esc(phase.alt)}" loading="lazy" /></div>
+    <div class="device-frame daylight-device"><img src="/assets/${esc(phase.asset)}" width="540" height="1170" alt="${esc(phase.alt)}" /></div>
   </figure>`).join("\n");
 
 const html = template

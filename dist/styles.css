@@ -26,9 +26,13 @@
   scroll-behavior: smooth;
 }
 
+/* One night paper everywhere; before the script runs, dark daytime tones use it too. */
 html[data-tone="predawn"],
 html[data-tone="nightfall"],
-html[data-tone="night"] {
+html[data-tone="night"],
+html[data-scheme="dark"][data-tone="dawn"],
+html[data-scheme="dark"][data-tone="parchment"],
+html[data-scheme="dark"][data-tone="dusk"] {
   color-scheme: dark;
   --paper: #201c20;
   --paper-raised: #2a2528;
@@ -39,20 +43,6 @@ html[data-tone="night"] {
   --ember: #e27b5c;
   --ember-soft: #efb798;
   --moss: #a4b39e;
-}
-html[data-scheme="dark"][data-tone="dawn"],
-html[data-scheme="dark"][data-tone="parchment"],
-html[data-scheme="dark"][data-tone="dusk"] {
-  color-scheme: dark;
-  --paper: #222722;
-  --paper-raised: #2b312b;
-  --paper-deep: #343a33;
-  --ink: #f1ecdf;
-  --muted: #c6bead;
-  --rule: #4b5048;
-  --ember: #e27b5c;
-  --ember-soft: #e3ad92;
-  --moss: #a3b19d;
 }
 html[data-scheme="light"][data-tone="predawn"],
 html[data-scheme="light"][data-tone="nightfall"],
@@ -88,6 +78,11 @@ input:focus-visible + span,
   outline-offset: 4px;
   border-radius: 3px;
 }
+/* Rows that scroll sideways clip anything outside them, so draw the ring inside. */
+.chapter-index a:focus-visible,
+.page-nav a:focus-visible,
+.primary-nav a:focus-visible,
+.ipad-tabs button:focus-visible { outline-offset: -3px; }
 .skip-link {
   position: fixed;
   z-index: 100;
@@ -148,7 +143,7 @@ input:focus-visible + span,
 .brand img { width: 36px; height: 36px; border-radius: 8px; }
 .page-nav { min-width: 0; flex: 1; overflow: hidden; }
 .primary-nav { display: flex; align-items: center; gap: clamp(20px, 2.5vw, 36px); margin-left: auto; }
-.primary-nav a { min-height: 44px; display: inline-flex; align-items: center; color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 520; transition: color 220ms ease; }
+.primary-nav a { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 520; transition: color 220ms ease; }
 .primary-nav a:hover, .primary-nav a[aria-current="page"] { color: var(--ember); }
 .primary-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 8px; text-decoration-thickness: 1px; }
 .page-nav-track {
@@ -191,7 +186,7 @@ input:focus-visible + span,
 }
 .chapter-index::-webkit-scrollbar { display: none; }
 .chapter-index .page-nav-track { min-height: 56px; gap: clamp(22px, 3vw, 42px); }
-.chapter-index a { min-height: 56px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 540; text-decoration: none; }
+.chapter-index a { min-width: 44px; min-height: 56px; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 540; text-decoration: none; }
 .chapter-index .nav-bead { bottom: 0; height: 2px; }
 .nav-bead {
   position: absolute;
@@ -343,10 +338,12 @@ html.js-ready[data-story-mode="desktop"] .deck-screen:not([data-state="active"])
   width: min(100%, 300px);
 }
 .hero-figure { width: 100%; animation: hero-enter 900ms var(--ease-out) both; }
+.hero-night, html[data-scheme="dark"] .hero-day { display: none; }
+html[data-scheme="dark"] .hero-night { display: block; }
 .device-frame-hero { border-color: #595b51; box-shadow: 0 35px 90px rgb(0 0 0 / .42), 0 0 0 1px rgb(255 255 255 / .05); }
 @keyframes hero-enter { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
-.surface-section { padding-top: 92px; background: var(--paper-raised); }
+.surface-section { padding-top: 92px; overflow: clip; background: var(--paper-raised); }
 .section-heading-inline { width: var(--page); margin: 0 auto 32px; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
 .section-heading-inline h2 { max-width: 730px; margin: 0; font: clamp(42px, 4.5vw, 62px)/1.06 var(--serif); letter-spacing: -.035em; font-weight: 400; text-wrap: balance; }
 .section-heading-inline > p { max-width: 300px; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
@@ -439,7 +436,7 @@ html.js-ready[data-story-mode="desktop"] .deck-screen:not([data-state="active"])
 .ledger tbody th span { display: block; color: var(--muted); font-size: 13px; }
 .ledger-check {
   width: 32px;
-  height: 32px;
+  height: 44px;
   padding: 0;
   display: inline-grid;
   place-items: center;
@@ -451,7 +448,7 @@ html.js-ready[data-story-mode="desktop"] .deck-screen:not([data-state="active"])
 .ledger-check span { width: 21px; height: 21px; display: block; border: 1px solid var(--rule); border-radius: 50%; transition: background-color 200ms ease, border-color 200ms ease, transform 260ms var(--ease-out); }
 .ledger-check[aria-pressed="true"] span { border-color: var(--ember); background: var(--ember); box-shadow: inset 0 0 0 5px var(--paper-raised); }
 .ledger-check:active span { transform: scale(.92); }
-.ledger-off { color: var(--rule); }
+.ledger-off { color: var(--muted); }
 .ledger-kept { color: var(--muted); white-space: nowrap; }
 .ledger-kept output { color: var(--ember); font-weight: 700; }
 .ledger-status { min-height: 23px; margin: 8px 0 0; color: var(--muted); font-size: 13px; }
@@ -573,10 +570,10 @@ html.tone-cut, html.tone-cut *, html.tone-cut *::before, html.tone-cut *::after 
 .reading-content details p { margin: 0; padding: 0 0 22px; }
 .reading-content details[open] p { animation: answer-reveal 290ms var(--ease-out) both; }
 @keyframes answer-reveal { from { opacity: .45; transform: translateY(-5px); } to { opacity: 1; transform: none; } }
-.reading-content a { color: var(--ember); text-underline-offset: 3px; }
+.reading-content a, .reading-hero a { color: var(--ember); text-underline-offset: 3px; }
 .notice-panel { margin: 18px 0; padding: 18px 20px; background: var(--paper-raised); }
 .notice-panel p { margin: 0; }
-.page-back { display: inline-block; margin-top: 32px; color: var(--ember); font-size: 14px; font-weight: 620; text-underline-offset: 4px; }
+.page-back { min-height: 44px; display: inline-flex; align-items: center; margin-top: 24px; color: var(--ember); font-size: 14px; font-weight: 620; text-underline-offset: 4px; }
 
 @media (min-width: 981px) and (min-height: 620px) {
   .chapter-index { padding-bottom: 14px; }
@@ -662,9 +659,11 @@ html.tone-cut, html.tone-cut *, html.tone-cut *::before, html.tone-cut *::after 
   .page-nav-track { gap: 21px; }
   .page-nav a { font-size: 13px; }
   /* All seven pages fit at 375px and up; narrower screens still scroll. */
-  .chapter-index { padding-inline: 14px; }
-  .chapter-index .page-nav-track { justify-content: space-between; gap: 4px; }
+  .chapter-index { padding-inline: 10px; }
+  .chapter-index .page-nav-track { justify-content: space-between; gap: 0; }
   .chapter-index a { font-size: 13px; padding-inline: 2px; }
+  .ipad-tabs { gap: 2px; }
+  .ipad-tabs button { min-width: 0; padding-inline: 10px; font-size: 13px; }
   /* Phone: the product starts within the first screen. */
   .hero-inner { grid-template-columns: 1fr; padding-block: 16px 48px; gap: 0; }
   .hero h1 { font-size: clamp(42px, 11vw, 58px); margin-bottom: 14px; }
@@ -693,7 +692,7 @@ html.tone-cut, html.tone-cut *, html.tone-cut *::before, html.tone-cut *::after 
   .privacy-list p { grid-template-columns: 1fr; gap: 5px; padding: 17px 0; }
   .closing-inner { width: var(--page); padding-block: 68px; }
   .footer-inner { width: var(--page); min-height: 0; padding: 18px 0 20px; flex-wrap: wrap; justify-content: flex-start; }
-  .footer-inner > p { margin-left: auto; font-size: 13px; }
+  .footer-inner > p { width: 100%; font-size: 13px; }
   .site-footer nav { width: 100%; justify-content: space-between; gap: 12px; }
   .reading-hero { padding-inline: 20px; }
   .reading-content { width: calc(100% - 40px); }

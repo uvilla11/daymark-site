@@ -24,7 +24,7 @@ else
   { echo "commit: $(git -C $REPO rev-parse --short HEAD)$(git -C $REPO diff --quiet HEAD -- Daymark DaymarkShared || echo ' + uncommitted changes')"
     echo "binary: $APP"; echo "sha256: $HASH"; echo "captured: $(date -u +%FT%TZ)"; } > $OUT/build.txt
 fi
-xcrun simctl status_bar $U override --time "9:41" --batteryState charged --batteryLevel 100 \
+xcrun simctl status_bar $U override --time "9:41" --batteryState discharging --batteryLevel 100 \
   --operatorName "" --cellularMode active --cellularBars 4 --wifiMode active --wifiBars 3
 
 # The data: the app's built-in sample day, seeded once on this run's day, then

@@ -8,7 +8,8 @@
 # different binary is refused, so one folder is always one build.
 set -u
 U=$1; KIND=$2; B=com.uriah.daymark
-DRIVE="$HOME/Library/CloudStorage/GoogleDrive-uvilla11@gmail.com/My Drive/Daymark UI review screenshots/Website"
+# The first Google Drive mount; set DRIVE to pick another.
+DRIVE=${DRIVE:-$(print -r -- $HOME/Library/CloudStorage/GoogleDrive-*(N[1]))/My Drive/Daymark UI review screenshots/Website}
 OUT=${3:-$DRIVE/${DATE:-$(date +%F)}-recapture}
 : ${AD:?set AD to the agent-device command bound to $U}
 : ${APP:?set APP to the Daymark.app that was installed}
